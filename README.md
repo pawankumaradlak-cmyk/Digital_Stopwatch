@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Development of a Digital Stopwatch Using Logic Gates
 ### College Micro Project — Milestone 2: Core Module Implementation & Prototyping
 
@@ -108,3 +109,7 @@ python -m http.server 8000
 npx serve .
 ```
 Then navigate to `http://localhost:8000` in your web browser.
+=======
+# Digital_Stopwatch
+Developed by:Pawan   Role: Freelance Web Developer   Project: Digital Stopwatch Using Logic Gates  This project was developed as a freelance development assignment, focusing on digital electronics, logic gates, counter circuits, and interactive visualization. © 2026 Pawan | Freelance Web Developer
+>>>>>>> 0db924a0d4f5f9e599a3df80b21cfdd9fb1032be
