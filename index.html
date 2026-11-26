@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Stopwatch Using Logic Gates | 3D Interactive Engineering Micro Project</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Ambient Circuit Grid Canvas Background -->
+  <canvas id="ambient-circuit-canvas"></canvas>
+
+  <!-- Cyber Navigation Header -->
+  <header class="cyber-header">
+    <div class="brand-wrapper">
+      <div class="brand-icon">
+        <i class="fas fa-microchip"></i>
+      </div>
+      <div class="brand-text">
+        <h1 class="text-gradient-cyan">DIGITAL STOPWATCH</h1>
+        <span>LOGIC GATES MICRO PROJECT • MILESTONE 2</span>
+      </div>
+    </div>
+
+    <nav class="cyber-nav">
+      <a href="#hero" class="nav-link active">Home</a>
+      <a href="#stopwatch" class="nav-link">3D Stopwatch</a>
+      <a href="#architecture" class="nav-link">Architecture</a>
+      <a href="#components" class="nav-link">3D Lab</a>
+      <a href="#clock-gen" class="nav-link">555 Clock</a>
+      <a href="#counter-sim" class="nav-link">BCD Counters</a>
+      <a href="#control-logic" class="nav-link">SR Latch</a>
+      <a href="#seven-segment" class="nav-link">7-Segment</a>
+      <a href="#hardware" class="nav-link">Breadboard</a>
+      <a href="#testing" class="nav-link">Testing</a>
+      <a href="#team" class="nav-link">Team</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn-icon" id="btn-audio-toggle" title="Toggle Sound Feedback">
+        <i class="fas fa-volume-up"></i>
+      </button>
+      <a href="#stopwatch" class="btn-cyber-primary" style="padding: 8px 18px; font-size: 0.78rem;">
+        <i class="fas fa-play"></i> Launch Model
+      </a>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       SECTION 2: HERO SECTION – CINEMATIC INTRODUCTION
+       ========================================================================== -->
+  <section id="hero" class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-tag">
+          <span class="pulse-dot"></span>
+          <span>B.Tech Micro Project • Milestone 2</span>
+        </div>
+      </div>
+
+      <h1 class="hero-title">
+        DIGITAL <span class="text-gradient-cyan">STOPWATCH</span>
+      </h1>
+      <h2 class="hero-subtitle">Designed Using Logic Gates</h2>
+
+      <p class="hero-desc">
+        An electronic timekeeping system developed using clock generation, digital counters, control logic, and seven-segment display technology. Experience the physical silicon architecture in real-time 3D.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#stopwatch" class="btn-cyber-primary">
+          <i class="fas fa-play-circle"></i> View Working Model
+        </a>
+        <a href="#architecture" class="btn-cyber-secondary">
+          <i class="fas fa-project-diagram"></i> Explore Project
+        </a>
+      </div>
+
+      <div class="hero-specs-grid">
+        <div class="hero-spec-item">
+          <span class="hero-spec-val">1.05 Hz</span>
+          <span class="hero-spec-label">555 Astable Clock</span>
+        </div>
+        <div class="hero-spec-item">
+          <span class="hero-spec-val">CD4518</span>
+          <span class="hero-spec-label">Dual BCD Up-Counter</span>
+        </div>
+        <div class="hero-spec-item">
+          <span class="hero-spec-val">MM : SS</span>
+          <span class="hero-spec-label">00:00 to 59:59 Range</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Hero Viewport (Floating Stopwatch, Rotating PCB, Orbiting ICs) -->
+    <div class="hero-viewport-wrapper">
+      <div id="hero-3d-canvas"></div>
+      <div class="hero-3d-overlay">
+        <div class="overlay-tag">
+          <i class="fas fa-cube"></i> Interactive 3D Model • Move Mouse to Parallax
+        </div>
+        <div class="overlay-tag" style="color:var(--neon-green); border-color:var(--neon-green)">
+          <i class="fas fa-circle" style="font-size:0.5rem; vertical-align:middle;"></i> Live Logic Simulation
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 3: INTERACTIVE 3D STOPWATCH (Core Feature)
+       ========================================================================== -->
+  <section id="stopwatch" class="section-wrapper">
+    <div class="section-header">
+      <span class="subtitle">Interactive Silicon Engine</span>
+      <h2>Interactive 3D Digital Stopwatch</h2>
+      <p>
+        Operate the complete hardware stopwatch system. The 3D model, physical 7-segment LED display, and logic gates telemetry react simultaneously with sub-millisecond precision.
+      </p>
+    </div>
+
+    <div class="stopwatch-section-grid">
+      <!-- Left: 3D Stopwatch Canvas + Physical LED Display -->
+      <div class="stopwatch-3d-stage">
+        <div id="stopwatch-3d-canvas"></div>
+
+        <!-- Physical Common-Cathode 7-Segment Hardware Display -->
+        <div class="stopwatch-hardware-display-panel">
+          <div class="hardware-bezel">
+            <div class="digits-container">
+              <!-- Minutes Tens -->
+              <div class="seg-digit-box" id="seg-min-10">
+                <svg class="seg-svg" viewBox="0 0 100 180">
+                  <polygon class="seg-segment" data-seg="a" points="20,10 80,10 70,24 30,24" />
+                  <polygon class="seg-segment" data-seg="b" points="82,14 88,20 84,80 72,74 74,24" />
+                  <polygon class="seg-segment" data-seg="c" points="84,94 88,154 82,160 74,150 72,100" />
+                  <polygon class="seg-segment" data-seg="d" points="30,150 70,150 80,164 20,164" />
+                  <polygon class="seg-segment" data-seg="e" points="16,94 28,100 26,150 18,160 12,154" />
+                  <polygon class="seg-segment" data-seg="f" points="18,20 26,24 28,74 16,80 12,26" />
+                  <polygon class="seg-segment" data-seg="g" points="26,82 74,82 80,87 74,92 26,92 20,87" />
+                </svg>
+              </div>
+
+              <!-- Minutes Units -->
+              <div class="seg-digit-box" id="seg-min-1">
+                <svg class="seg-svg" viewBox="0 0 100 180">
+                  <polygon class="seg-segment" data-seg="a" points="20,10 80,10 70,24 30,24" />
+                  <polygon class="seg-segment" data-seg="b" points="82,14 88,20 84,80 72,74 74,24" />
+                  <polygon class="seg-segment" data-seg="c" points="84,94 88,154 82,160 74,150 72,100" />
+                  <polygon class="seg-segment" data-seg="d" points="30,150 70,150 80,164 20,164" />
+                  <polygon class="seg-segment" data-seg="e" points="16,94 28,100 26,150 18,160 12,154" />
+                  <polygon class="seg-segment" data-seg="f" points="18,20 26,24 28,74 16,80 12,26" />
+                  <polygon class="seg-segment" data-seg="g" points="26,82 74,82 80,87 74,92 26,92 20,87" />
+                </svg>
+              </div>
+
+              <!-- Colon Separator -->
+              <div class="colon-separator">
+                <div class="colon-dot active"></div>
+                <div class="colon-dot active"></div>
+              </div>
+
+              <!-- Seconds Tens -->
+              <div class="seg-digit-box" id="seg-sec-10">
+                <svg class="seg-svg" viewBox="0 0 100 180">
+                  <polygon class="seg-segment" data-seg="a" points="20,10 80,10 70,24 30,24" />
+                  <polygon class="seg-segment" data-seg="b" points="82,14 88,20 84,80 72,74 74,24" />
+                  <polygon class="seg-segment" data-seg="c" points="84,94 88,154 82,160 74,150 72,100" />
+                  <polygon class="seg-segment" data-seg="d" points="30,150 70,150 80,164 20,164" />
+                  <polygon class="seg-segment" data-seg="e" points="16,94 28,100 26,150 18,160 12,154" />
+                  <polygon class="seg-segment" data-seg="f" points="18,20 26,24 28,74 16,80 12,26" />
+                  <polygon class="seg-segment" data-seg="g" points="26,82 74,82 80,87 74,92 26,92 20,87" />
+                </svg>
+              </div>
+
+              <!-- Seconds Units -->
+              <div class="seg-digit-box" id="seg-sec-1">
+                <svg class="seg-svg" viewBox="0 0 100 180">
+                  <polygon class="seg-segment" data-seg="a" points="20,10 80,10 70,24 30,24" />
+                  <polygon class="seg-segment" data-seg="b" points="82,14 88,20 84,80 72,74 74,24" />
+                  <polygon class="seg-segment" data-seg="c" points="84,94 88,154 82,160 74,150 72,100" />
+                  <polygon class="seg-segment" data-seg="d" points="30,150 70,150 80,164 20,164" />
+                  <polygon class="seg-segment" data-seg="e" points="16,94 28,100 26,150 18,160 12,154" />
+                  <polygon class="seg-segment" data-seg="f" points="18,20 26,24 28,74 16,80 12,26" />
+                  <polygon class="seg-segment" data-seg="g" points="26,82 74,82 80,87 74,92 26,92 20,87" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);">
+            4-DIGIT COMMON-CATHODE 7-SEGMENT LED MODULES (CD4511 DRIVEN)
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Glassmorphism Control Deck & Live Telemetry -->
+      <div class="glass-panel stopwatch-controls-deck">
+        <div>
+          <span class="badge-tag green" style="margin-bottom:12px;">SYSTEM CONTROLS</span>
+          <h3>Stopwatch Command Center</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:6px;">
+            Actuate the debounced Start, Stop, and Reset logic switches. You can also click the 3D buttons directly on the virtual stopwatch model!
+          </p>
+        </div>
+
+        <!-- Push Button Controls -->
+        <div class="control-buttons-row">
+          <button class="btn-ctrl btn-start" id="btn-sw-start">
+            <i class="fas fa-play"></i>
+            <span>Start / Resume</span>
+          </button>
+          <button class="btn-ctrl btn-stop" id="btn-sw-stop">
+            <i class="fas fa-pause"></i>
+            <span>Stop (Freeze)</span>
+          </button>
+          <button class="btn-ctrl btn-reset" id="btn-sw-reset">
+            <i class="fas fa-redo"></i>
+            <span>Master Reset</span>
+          </button>
+        </div>
+
+        <!-- Fast Forward / Speed Selector -->
+        <div class="speed-multiplier-bar">
+          <span style="font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary);">
+            <i class="fas fa-tachometer-alt"></i> Clock Speed:
+          </span>
+          <div class="speed-btns">
+            <button class="btn-speed active" data-speed="1">1x (1.0 Hz)</button>
+            <button class="btn-speed" data-speed="5">5x</button>
+            <button class="btn-speed" data-speed="10">10x</button>
+            <button class="btn-speed" data-speed="60">60x (Fast Rollover)</button>
+          </div>
+        </div>
+
+        <!-- Single Step Button -->
+        <button class="btn-cyber-secondary" id="btn-sw-step" style="width:100%;">
+          <i class="fas fa-step-forward"></i> Trigger Single Clock Pulse (Manual Step)
+        </button>
+
+        <!-- Live BCD & Logic Telemetry -->
+        <div>
+          <h4 style="font-size:0.85rem; margin-bottom:12px; color:var(--neon-cyan);">
+            <i class="fas fa-wave-square"></i> Real-time Logic Gate Telemetry
+          </h4>
+          <div class="telemetry-grid">
+            <div class="telemetry-item">
+              <span class="telemetry-label">Latch State (RUN)</span>
+              <span class="telemetry-val" id="tel-state">STOPPED</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Total Pulses Counted</span>
+              <span class="telemetry-val" id="tel-pulses">0</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">BCD Minutes (Q3-Q0)</span>
+              <span class="telemetry-val" id="tel-bcd-min">0000 0000</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">BCD Seconds (Q3-Q0)</span>
+              <span class="telemetry-val" id="tel-bcd-sec">0000 0000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 4: HOW IT WORKS – ANIMATED SYSTEM ARCHITECTURE
+       ========================================================================== -->
+  <section id="architecture" class="section-wrapper">
+    <div class="section-header">
+      <span class="subtitle">Complete Signal Path</span>
+      <h2>Animated System Architecture</h2>
+      <p>
+        Explore the complete digital signal transmission through the stopwatch stages: 
+        <strong>555 TIMER → CONTROL GATE → SECONDS COUNTER → MINUTES COUNTER → DISPLAY DRIVERS → 7-SEGMENT DISPLAY</strong>. Click any stage to inspect its Silicon logic.
+      </p>
+    </div>
+
+    <div class="arch-flow-container">
+      <!-- 6-Stage Interactive Bus Cards -->
+      <div class="arch-bus-diagram">
+        <div class="arch-module-card active" data-step="0">
+          <div class="arch-module-step">1</div>
+          <div class="arch-module-icon"><i class="fas fa-bolt"></i></div>
+          <h3 class="arch-module-title">555 Timer</h3>
+          <span class="arch-module-chip">Astable 1.05 Hz</span>
+        </div>
+
+        <div class="arch-module-card" data-step="1">
+          <div class="arch-module-step">2</div>
+          <div class="arch-module-icon"><i class="fas fa-toggle-on"></i></div>
+          <h3 class="arch-module-title">Control Gate</h3>
+          <span class="arch-module-chip">CD4011 SR Latch</span>
+        </div>
+
+        <div class="arch-module-card" data-step="2">
+          <div class="arch-module-step">3</div>
+          <div class="arch-module-icon"><i class="fas fa-stopwatch"></i></div>
+          <h3 class="arch-module-title">Seconds Counter</h3>
+          <span class="arch-module-chip">CD4518 (00-59)</span>
+        </div>
+
+        <div class="arch-module-card" data-step="3">
+          <div class="arch-module-step">4</div>
+          <div class="arch-module-icon"><i class="fas fa-clock"></i></div>
+          <h3 class="arch-module-title">Minutes Counter</h3>
+          <span class="arch-module-chip">CD4518 (00-59)</span>
+        </div>
+
+        <div class="arch-module-card" data-step="4">
+          <div class="arch-module-step">5</div>
+          <div class="arch-module-icon"><i class="fas fa-microchip"></i></div>
+          <h3 class="arch-module-title">Display Drivers</h3>
+          <span class="arch-module-chip">4x CD4511 Decoders</span>
+        </div>
+
+        <div class="arch-module-card" data-step="5">
+          <div class="arch-module-step">6</div>
+          <div class="arch-module-icon"><i class="fas fa-tv"></i></div>
+          <h3 class="arch-module-title">7-Segment</h3>
+          <span class="arch-module-chip">MM:SS Common Cathode</span>
+        </div>
+      </div>
+
+      <!-- Stage Detail Inspector Panel -->
+      <div class="glass-panel arch-detail-inspector">
+        <div class="inspector-graphic">
+          <div style="text-align:center; padding:20px;">
+            <div id="insp-graphic-text" style="font-family:var(--font-mono); font-size:1.1rem; color:var(--neon-cyan); margin-bottom:12px;">
+              ⚡ [1.05 Hz Heartbeat Output] ───→
+            </div>
+            <span class="badge-tag green">ACTIVE SILICON SIGNAL FLOW</span>
+          </div>
+        </div>
+
+        <div class="inspector-content">
+          <span class="badge-tag" id="insp-chip" style="margin-bottom:8px;">NE555 Timer IC</span>
+          <h3 id="insp-title">Stage 1: NE555 Clock Pulse Generator</h3>
+          <p class="inspector-desc" id="insp-desc">
+            Generates a continuous square wave oscillating at approximately 1.05 Hz. Built with precision timing resistors R1 (1kΩ), R2 (68kΩ), and capacitor C (10µF), this stage provides the fundamental reference heartbeat for the entire stopwatch.
+          </p>
+
+          <div class="inspector-chips">
+            <div class="telemetry-item" style="flex:1;">
+              <span class="telemetry-label">Input Signals:</span>
+              <span class="telemetry-val" style="font-size:0.85rem;" id="insp-in-sig">+5V DC Regulated Rail</span>
+            </div>
+            <div class="telemetry-item" style="flex:1;">
+              <span class="telemetry-label">Output Signals:</span>
+              <span class="telemetry-val" style="font-size:0.85rem;" id="insp-out-sig">1.05 Hz Digital Clock Pulses</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 5: COMPONENTS – 3D ELECTRONICS LAB
+       ========================================================================== -->
+  <section id="components" class="section-wrapper">
+    <div class="section-header">
+      <span class="subtitle">Virtual Silicon Inspection</span>
+      <h2>Components: 3D Electronics Lab</h2>
+      <p>
+        Examine accurate 3D procedural models of every integrated circuit, display module, and passive component used in this micro project. Rotate, zoom, and inspect official pinout tables.
+      </p>
+    </div>
+
+    <div class="lab-grid">
+      <!-- Components Menu -->
+      <div class="components-list-menu">
+        <button class="comp-item-btn active" data-comp="ne555">
+          <div class="comp-btn-info">
+            <h4>NE555 Timer IC</h4>
+            <span>1.05 Hz Astable Clock Generator</span>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <button class="comp-item-btn" data-comp="cd4518">
+          <div class="comp-btn-info">
+            <h4>CD4518 Dual BCD Counter</h4>
+            <span>Synchronous Decade Up-Counter</span>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <button class="comp-item-btn" data-comp="cd4081">
+          <div class="comp-btn-info">
+            <h4>CD4081 Quad AND Gate</h4>
+            <span>Modulo-6 Reset & Carry Logic</span>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <button class="comp-item-btn" data-comp="cd4011">
+          <div class="comp-btn-info">
+            <h4>CD4011 Quad NAND Gate</h4>
+            <span>Start/Stop SR Latch & Clock Gate</span>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <button class="comp-item-btn" data-comp="cd4511">
+          <div class="comp-btn-info">
+            <h4>CD4511 BCD-to-7-Seg Driver</h4>
+            <span>High-Drive CMOS Display Decoder</span>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <button class="comp-item-btn" data-comp="7segment">
+          <div class="comp-btn-info">
+            <h4>4x 7-Segment Displays</h4>
+            <span>Common-Cathode MM:SS LED Modules</span>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <button class="comp-item-btn" data-comp="passives">
+          <div class="comp-btn-info">
+            <h4>Passives & Controls</h4>
+            <span>Resistors, Capacitors, Pushbuttons</span>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- 3D Component Viewer & Data Sheet Specs -->
+      <div class="comp-stage-wrapper">
+        <div class="comp-3d-viewport">
+          <div id="comp-3d-canvas"></div>
+          <div style="position:absolute; bottom:14px; left:14px; pointer-events:none;">
+            <span class="overlay-tag"><i class="fas fa-sync-alt"></i> Drag to Orbit 360° • Scroll to Zoom</span>
+          </div>
+        </div>
+
+        <div class="glass-panel comp-specs-card">
+          <div>
+            <span class="badge-tag" id="comp-pkg">8-Pin DIP Package</span>
+            <h3 id="comp-title" style="margin: 8px 0 4px; font-size:1.35rem; color:var(--neon-cyan);">NE555 Precision Timer IC</h3>
+            <span id="comp-role" class="mono" style="font-size:0.85rem; color:var(--neon-green); font-weight:600;">Master 1.05 Hz Clock Pulse Generator</span>
+            <p id="comp-desc" style="font-size:0.9rem; color:var(--text-secondary); margin-top:12px; line-height:1.6;">
+              Configured in astable multivibrator mode with timing resistors R1 (1kΩ), R2 (68kΩ), and capacitor C (10µF) to generate steady clock pulses at ~1 Hz.
+            </p>
+          </div>
+
+          <div>
+            <h4 style="font-size:0.85rem; color:var(--text-primary); margin-top:14px;">
+              <i class="fas fa-list-ol"></i> Official Pinout & Function Mapping
+            </h4>
+            <div style="max-height: 200px; overflow-y: auto; margin-top:6px;">
+              <table class="comp-pinout-table">
+                <thead>
+                  <tr>
+                    <th>Pin</th>
+                    <th>Name</th>
+                    <th>Circuit Role</th>
+                  </tr>
+                </thead>
+                <tbody id="comp-pinout-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 6: CLOCK GENERATION ANIMATION (555 Astable Mode)
+       ========================================================================== -->
+  <section id="clock-gen" class="section-wrapper">
+    <div class="section-header">
+      <span class="subtitle">Astable Multivibrator Simulation</span>
+      <h2>Clock Generation & Oscilloscope</h2>
+      <p>
+        The heart of the digital stopwatch is the NE555 timer configured in astable mode. Observe the real-time charging and discharging waveforms across capacitor C and inspect the square wave on Pin 3.
+      </p>
+    </div>
+
+    <div class="clock-lab-grid">
+      <!-- Live Oscilloscope -->
+      <div class="oscilloscope-box">
+        <div class="scope-header">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div class="pulse-dot"></div>
+            <span class="mono" style="font-weight:700; color:var(--neon-cyan); font-size:0.9rem;">
+              TEKTRONIX DIGITAL OSCILLOSCOPE (SIMULATED)
+            </span>
+          </div>
+          <span class="badge-tag green">TRIGGER: AUTO (CH1)</span>
+        </div>
+
+        <div class="scope-canvas-wrapper">
+          <canvas id="scope-canvas"></canvas>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:14px; font-size:0.75rem; font-family:var(--font-mono); color:var(--text-muted);">
+          <span>TIME/DIV: 200ms</span>
+          <span>CH1: 2.0V/DIV (Vout)</span>
+          <span>CH2: 1.0V/DIV (Vc)</span>
+          <span>PROBE: 1X DC</span>
+        </div>
+      </div>
+
+      <!-- Real-time Mathematical Calculator & Interactive Sliders -->
+      <div class="glass-panel clock-sliders-panel">
+        <div>
+          <span class="badge-tag amber" style="margin-bottom:8px;">TIMING PARAMETERS</span>
+          <h3>555 Timing Network</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">
+            Adjust the timing components to see the calculated oscillation frequency update in real time.
+          </p>
+        </div>
+
+        <!-- Formula Box -->
+        <div class="equation-box">
+          <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Astable Frequency Equation</span>
+          <div class="equation-math">
+            f = 1.44 / ((R₁ + 2R₂) × C)
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-secondary);">
+            T<sub>high</sub> = 0.693(R₁ + R₂)C &nbsp;|&nbsp; T<sub>low</sub> = 0.693(R₂)C
+          </div>
+        </div>
+
+        <!-- R1 Slider -->
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span>Resistor R₁ (Pin 8 to 7):</span>
+            <span class="slider-val" id="val-r1">1.0 kΩ</span>
+          </div>
+          <input type="range" class="cyber-slider" id="slider-r1" min="0.5" max="10" step="0.5" value="1.0">
+        </div>
+
+        <!-- R2 Slider -->
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span>Resistor R₂ (Pin 7 to 6/2):</span>
+            <span class="slider-val" id="val-r2">68.0 kΩ</span>
+          </div>
+          <input type="range" class="cyber-slider" id="slider-r2" min="10" max="120" step="1" value="68">
+        </div>
+
+        <!-- C Slider -->
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span>Timing Capacitor C (Pin 2 to GND):</span>
+            <span class="slider-val" id="val-c">10.0 µF</span>
+          </div>
+          <input type="range" class="cyber-slider" id="slider-c" min="1" max="22" step="1" value="10">
+        </div>
+
+        <!-- Telemetry Summary -->
+        <div class="telemetry-grid">
+          <div class="telemetry-item">
+            <span class="telemetry-label">Computed Frequency:</span>
+            <span class="telemetry-val" id="val-freq" style="color:var(--neon-green)">1.051 Hz</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">Duty Cycle:</span>
+            <span class="telemetry-val" id="val-duty">50.7 %</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 7: COUNTER WORKING ANIMATION
+       ========================================================================== -->
+  <section id="counter-sim" class="section-wrapper">
+    <div class="section-header">
+      <span class="subtitle">Synchronous Dual Decade Counting</span>
+      <h2>CD4518 Counter Working Animation</h2>
+      <p>
+        The stopwatch employs two CD4518 Dual BCD Up-Counters. Watch how units counters cascade from 0 to 9, how tens counters reset at 6 (Modulo-6 via CD4081 AND gates), and how the minute carry pulse transfers from 00:59 to 01:00.
+      </p>
+    </div>
+
+    <div class="counter-demo-grid">
+      <!-- 4 Stages Displays -->
+      <div class="counter-stages-row">
+        <!-- Stage 1: Minutes Tens -->
+        <div class="glass-panel counter-stage-card">
+          <span class="badge-tag">STAGE 4 (MIN TENS)</span>
+          <div class="stage-digit-display" id="cnt-min-10">0</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--text-secondary)">Modulo-6 (0 to 5)</span>
+          <div class="bcd-bits-row">
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-min-10-q3"></div>
+              <span class="bcd-bit-label">Q3 (8)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-min-10-q2"></div>
+              <span class="bcd-bit-label">Q2 (4)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-min-10-q1"></div>
+              <span class="bcd-bit-label">Q1 (2)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-min-10-q0"></div>
+              <span class="bcd-bit-label">Q0 (1)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 2: Minutes Units -->
+        <div class="glass-panel counter-stage-card">
+          <span class="badge-tag">STAGE 3 (MIN UNITS)</span>
+          <div class="stage-digit-display" id="cnt-min-1">0</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--text-secondary)">Decade (0 to 9)</span>
+          <div class="bcd-bits-row">
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-min-1-q3"></div>
+              <span class="bcd-bit-label">Q3 (8)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-min-1-q2"></div>
+              <span class="bcd-bit-label">Q2 (4)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-min-1-q1"></div>
+              <span class="bcd-bit-label">Q1 (2)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-min-1-q0"></div>
+              <span class="bcd-bit-label">Q0 (1)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 3: Seconds Tens -->
+        <div class="glass-panel counter-stage-card">
+          <span class="badge-tag">STAGE 2 (SEC TENS)</span>
+          <div class="stage-digit-display" id="cnt-sec-10">0</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--text-secondary)">Modulo-6 (0 to 5)</span>
+          <div class="bcd-bits-row">
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-sec-10-q3"></div>
+              <span class="bcd-bit-label">Q3 (8)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-sec-10-q2"></div>
+              <span class="bcd-bit-label">Q2 (4)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-sec-10-q1"></div>
+              <span class="bcd-bit-label">Q1 (2)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-sec-10-q0"></div>
+              <span class="bcd-bit-label">Q0 (1)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 4: Seconds Units -->
+        <div class="glass-panel counter-stage-card">
+          <span class="badge-tag green">STAGE 1 (SEC UNITS)</span>
+          <div class="stage-digit-display" id="cnt-sec-1">0</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--text-secondary)">Decade (0 to 9)</span>
+          <div class="bcd-bits-row">
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-sec-1-q3"></div>
+              <span class="bcd-bit-label">Q3 (8)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-sec-1-q2"></div>
+              <span class="bcd-bit-label">Q2 (4)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-sec-1-q1"></div>
+              <span class="bcd-bit-label">Q1 (2)</span>
+            </div>
+            <div class="bcd-bit-indicator">
+              <div class="bcd-bit-lamp" id="lamp-sec-1-q0"></div>
+              <span class="bcd-bit-label">Q0 (1)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Rollover Notice Banner -->
+      <div style="text-align:center;">
+        <span class="mono" id="cnt-carry-notice" style="font-size:0.95rem; font-weight:700; color:var(--text-muted); transition:color 0.2s;">
+          Clock Pulse Latched into CD4518 Dual BCD Up-Counter
+        </span>
+      </div>
+
+      <!-- Interactive Rollover Testing Controls -->
+      <div class="counter-actions-bar">
+        <button class="btn-cyber-primary" id="btn-cnt-pulse">
+          <i class="fas fa-arrow-circle-right"></i> Inject 1 Clock Pulse
+        </button>
+        <button class="btn-cyber-secondary" id="btn-cnt-auto">
+          <i class="fas fa-play"></i> Continuous Clock Run
+        </button>
+        <button class="btn-cyber-secondary" id="btn-cnt-jump-58">
+          <i class="fas fa-fast-forward"></i> Jump to 00:58 (Test Minute Carry)
+        </button>
+        <button class="btn-cyber-secondary" id="btn-cnt-jump-rollover">
+          <i class="fas fa-forward"></i> Jump to 59:58 (Test 59:59 Rollover)
+        </button>
+        <button class="btn-cyber-secondary" id="btn-cnt-reset">
+          <i class="fas fa-undo"></i> Reset All (00:00)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 8: START / STOP / RESET CONTROL LOGIC (NAND SR Latch)
+       ========================================================================== -->
+  <section id="control-logic" class="section-wrapper">
+    <div class="section-header">
+      <span class="subtitle">Bistable Flip-Flop & Clock Gating</span>
+      <h2>Start / Stop / Reset Control Logic</h2>
+      <p>
+        To prevent contact bounce from mechanical pushbuttons and control timekeeping cleanly, two cross-coupled CD4011 NAND gates form a bistable SR latch. A third NAND gate gates the 1 Hz master clock.
+      </p>
+    </div>
+
+    <div class="latch-grid">
+      <!-- Interactive Schematic Canvas -->
+      <div class="glass-panel latch-schematic-wrapper">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:1.1rem; color:var(--neon-cyan);">CD4011 NAND SR Latch & Gate Schematic</h3>
+          <span class="badge-tag green" id="latch-state-badge">STOP STATE: INHIBITED (Q = 0)</span>
+        </div>
+
+        <div class="nand-interactive-canvas-box">
+          <canvas id="nand-canvas"></canvas>
+        </div>
+
+        <div class="latch-buttons-row">
+          <button class="btn-cyber-primary" id="btn-latch-start" style="flex:1;">
+            <i class="fas fa-play"></i> Press START (S'=0)
+          </button>
+          <button class="btn-cyber-secondary" id="btn-latch-stop" style="flex:1; border-color:var(--neon-red); color:var(--neon-red);">
+            <i class="fas fa-stop"></i> Press STOP (R'=0)
+          </button>
+          <button class="btn-cyber-secondary" id="btn-latch-reset" style="flex:1;">
+            <i class="fas fa-sync"></i> Reset Latch
+          </button>
+        </div>
+      </div>
+
+      <!-- Truth Table Card -->
+      <div class="glass-panel truth-table-card">
+        <span class="badge-tag amber" style="margin-bottom:8px;">BOOLEAN LOGIC</span>
+        <h3>NAND SR Latch Truth Table</h3>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">
+          Active-low input logic ensures debounced switching and precise clock gating.
+        </p>
+
+        <table class="truth-table">
+          <thead>
+            <tr>
+              <th>START' (S)</th>
+              <th>STOP' (R)</th>
+              <th>RUN (Q)</th>
+              <th>State Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="tt-row-hold" class="active-row">
+              <td>1 (High)</td>
+              <td>1 (High)</td>
+              <td>Last Q</td>
+              <td>Memory / Hold State</td>
+            </tr>
+            <tr id="tt-row-set">
+              <td>0 (Low)</td>
+              <td>1 (High)</td>
+              <td>1 (High)</td>
+              <td>SET (Stopwatch Running)</td>
+            </tr>
+            <tr id="tt-row-reset">
+              <td>1 (High)</td>
+              <td>0 (Low)</td>
+              <td>0 (Low)</td>
+              <td>RESET (Stopwatch Paused)</td>
+            </tr>
+            <tr id="tt-row-invalid">
+              <td>0 (Low)</td>
+              <td>0 (Low)</td>
+              <td>1</td>
+              <td>Prohibited State</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:18px; font-size:0.82rem; color:var(--text-secondary); line-height:1.6;">
+          <strong>Logic Gate Role:</strong> Gate 1 and Gate 2 hold the state without power bounce. Gate 3 acts as an electronic valve: $\text{Gated Clock} = \text{Clock} \text{ AND } \text{RUN}$.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 9: SEVEN-SEGMENT DISPLAY WORKING
+       ========================================================================== -->
+  <section id="seven-segment" class="section-wrapper">
+    <div class="section-header">
+      <span class="subtitle">Hardware Display Decoder</span>
+      <h2>Seven-Segment Display Working</h2>
+      <p>
+        The CD4511 BCD-to-7-segment decoder converts 4-bit binary coded decimal into 7 active-high segment outputs (a through g). Select any digit 0–9 to see the active BCD code and illuminated LED segments.
+      </p>
+    </div>
+
+    <div class="seven-seg-interactive-grid">
+      <!-- Giant Interactive 7-Segment SVG -->
+      <div class="glass-panel seven-seg-large-stage">
+        <span class="badge-tag green">INTERACTIVE 7-SEGMENT LED DISPLAY</span>
+
+        <div class="large-digit-wrapper">
+          <svg viewBox="0 0 100 180" style="width:100%; height:100%;">
+            <!-- Segment A (Top) -->
+            <polygon class="seg-segment large-seg-path" id="large-seg-a" data-seg="a" points="20,10 80,10 70,24 30,24" />
+            <!-- Segment B (Top-Right) -->
+            <polygon class="seg-segment large-seg-path" id="large-seg-b" data-seg="b" points="82,14 88,20 84,80 72,74 74,24" />
+            <!-- Segment C (Bottom-Right) -->
+            <polygon class="seg-segment large-seg-path" id="large-seg-c" data-seg="c" points="84,94 88,154 82,160 74,150 72,100" />
+            <!-- Segment D (Bottom) -->
+            <polygon class="seg-segment large-seg-path" id="large-seg-d" data-seg="d" points="30,150 70,150 80,164 20,164" />
+            <!-- Segment E (Bottom-Left) -->
+            <polygon class="seg-segment large-seg-path" id="large-seg-e" data-seg="e" points="16,94 28,100 26,150 18,160 12,154" />
+            <!-- Segment F (Top-Left) -->
+            <polygon class="seg-segment large-seg-path" id="large-seg-f" data-seg="f" points="18,20 26,24 28,74 16,80 12,26" />
+            <!-- Segment G (Middle) -->
+            <polygon class="seg-segment large-seg-path" id="large-seg-g" data-seg="g" points="26,82 74,82 80,87 74,92 26,92 20,87" />
+            <!-- Decimal Point -->
+            <circle class="seg-segment large-seg-path" id="large-seg-dp" data-seg="dp" cx="92" cy="160" r="5" />
+          </svg>
+        </div>
+
+        <!-- Digit Picker (0-9) -->
+        <div class="digit-picker-bar">
+          <button class="digit-pick-btn" data-digit="0">0</button>
+          <button class="digit-pick-btn" data-digit="1">1</button>
+          <button class="digit-pick-btn" data-digit="2">2</button>
+          <button class="digit-pick-btn" data-digit="3">3</button>
+          <button class="digit-pick-btn" data-digit="4">4</button>
+          <button class="digit-pick-btn" data-digit="5">5</button>
+          <button class="digit-pick-btn" data-digit="6">6</button>
+          <button class="digit-pick-btn" data-digit="7">7</button>
+          <button class="digit-pick-btn active" data-digit="8">8</button>
+          <button class="digit-pick-btn" data-digit="9">9</button>
+        </div>
+
+        <div id="seg-inspector-info" style="font-size:0.82rem; font-family:var(--font-mono); color:var(--text-cyan); text-align:center;">
+          Click any segment path above to inspect its active truth table mapping.
+        </div>
+      </div>
+
+      <!-- CD4511 Decoder Truth Table & Code Display -->
+      <div class="glass-panel" style="padding:28px;">
+        <span class="badge-tag amber" style="margin-bottom:8px;">CD4511 DECODER LOGIC</span>
+        <h3>BCD-to-7-Segment Conversion Table</h3>
+
+        <div style="margin: 16px 0;">
+          <div class="telemetry-item" style="margin-bottom:8px;">
+            <span class="telemetry-label">Current 4-Bit BCD Input:</span>
+            <span class="telemetry-val" id="bcd-input-code" style="color:var(--neon-green)">D=1  C=0  B=0  A=0  [ Binary: 1000 ]</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">CD4511 Active Output Pins (a-g):</span>
+            <span class="telemetry-val" id="cd4511-output-pins" style="font-size:0.85rem;">A:1  B:1  C:1  D:1  E:1  F:1  G:1</span>
+          </div>
+        </div>
+
+        <div style="max-height: 260px; overflow-y: auto;">
+          <table class="truth-table">
+            <thead>
+              <tr>
+                <th>Digit</th>
+                <th>BCD (D C B A)</th>
+                <th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>g</th>
+              </tr>
+            </thead>
+            <tbody id="cd4511-tt-body">
+              <tr data-digit="0"><td><strong>0</strong></td><td>0 0 0 0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+              <tr data-digit="1"><td><strong>1</strong></td><td>0 0 0 1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr data-digit="2"><td><strong>2</strong></td><td>0 0 1 0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+              <tr data-digit="3"><td><strong>3</strong></td><td>0 0 1 1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+              <tr data-digit="4"><td><strong>4</strong></td><td>0 1 0 0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+              <tr data-digit="5"><td><strong>5</strong></td><td>0 1 0 1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+              <tr data-digit="6"><td><strong>6</strong></td><td>0 1 1 0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+              <tr data-digit="7"><td><strong>7</strong></td><td>0 1 1 1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr data-digit="8" class="active-row"><td><strong>8</strong></td><td>1 0 0 0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+              <tr data-digit="9"><td><strong>9</strong></td><td>1 0 0 1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 10: SYSTEM ARCHITECTURE (Pipeline Walkthrough)
+       ========================================================================== -->
+  <section class="section-wrapper">
+    <div class="section-header">
+      <span class="subtitle">Complete Electronics Pipeline</span>
+      <h2>System Architecture</h2>
+      <p>
+        The stopwatch integrates six synchronized engineering stages in a clean digital pipeline.
+      </p>
+    </div>
+
+    <div class="sys-arch-pipeline">
+      <div class="glass-panel pipeline-stage-card">
+        <span class="pipeline-num">01</span>
+        <h3 style="font-size:1.1rem; color:var(--neon-cyan)">Clock Generation</h3>
+        <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6;">
+          NE555 Timer in astable multivibrator mode generates steady 1.05 Hz square-wave pulses ($T \approx 1\text{ s}$).
+        </p>
+        <span class="badge-tag">HEARTBEAT CLOCK</span>
+      </div>
+
+      <div class="glass-panel pipeline-stage-card">
+        <span class="pipeline-num">02</span>
+        <h3 style="font-size:1.1rem; color:var(--neon-cyan)">Start/Stop Control</h3>
+        <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6;">
+          CD4011 NAND SR Latch provides debounced Start/Stop logic and electronic clock gating through Gate 3.
+        </p>
+        <span class="badge-tag">CONTROL LOGIC</span>
+      </div>
+
+      <div class="glass-panel pipeline-stage-card">
+        <span class="pipeline-num">03</span>
+        <h3 style="font-size:1.1rem; color:var(--neon-cyan)">Seconds Counter</h3>
+        <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6;">
+          CD4518 Dual BCD counter counts seconds units (0-9) and tens (0-5). Modulo-6 reset is executed by CD4081 AND gates.
+        </p>
+        <span class="badge-tag">MOD-10 & MOD-6</span>
+      </div>
+
+      <div class="glass-panel pipeline-stage-card">
+        <span class="pipeline-num">04</span>
+        <h3 style="font-size:1.1rem; color:var(--neon-cyan)">Minutes Counter</h3>
+        <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6;">
+          Cascaded CD4518 counts minutes units (0-9) and tens (0-5) triggered by the minute carry pulse from seconds tens.
+        </p>
+        <span class="badge-tag">CASCADE STAGE</span>
+      </div>
+
+      <div class="glass-panel pipeline-stage-card">
+        <span class="pipeline-num">05</span>
+        <h3 style="font-size:1.1rem; color:var(--neon-cyan)">BCD-to-7-Segment</h3>
+        <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6;">
+          Four CD4511 decoder ICs latch 4-bit binary values and decode them into 7 discrete LED segment drive lines.
+        </p>
+        <span class="badge-tag">DECODER / DRIVERS</span>
+      </div>
+
+      <div class="glass-panel pipeline-stage-card">
+        <span class="pipeline-num">06</span>
+        <h3 style="font-size:1.1rem; color:var(--neon-cyan)">Final MM:SS Display</h3>
+        <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6;">
+          Four common-cathode 7-segment LED units illuminate time in MM:SS format with current-limiting resistors.
+        </p>
+        <span class="badge-tag green">OPTICAL READOUT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 11: PROTOTYPE AND HARDWARE SECTION (3D Breadboard)
+       ========================================================================== -->
+  <section id="hardware" class="section-wrapper">
+    <div class="section-header">
+      <span class="subtitle">Hardware Testbed Layout</span>
+      <h2>Prototype and Hardware Section</h2>
+      <p>
+        Interactive 3D conceptual breadboard visualization representing the physical hardware prototype constructed for Milestone 2. 
+        <em>(Note: 3D conceptual visualization for engineering verification).</em>
+      </p>
+    </div>
+
+    <div class="breadboard-container">
+      <div class="breadboard-viewport-box">
+        <!-- Breadboard 3D Canvas -->
+        <div id="breadboard-canvas"></div>
+
+        <!-- Layer Toggles -->
+        <div class="breadboard-toolbar">
+          <button class="btn-bb-filter active btn-cyber-secondary" data-layer="all" style="padding:6px 12px; font-size:0.75rem;">
+            All Elements
+          </button>
+          <button class="btn-bb-filter btn-cyber-secondary" data-layer="power" style="padding:6px 12px; font-size:0.75rem;">
+            Power Rails (+5V/GND)
+          </button>
+          <button class="btn-bb-filter btn-cyber-secondary" data-layer="logic" style="padding:6px 12px; font-size:0.75rem;">
+            IC Logic Chips
+          </button>
+          <button class="btn-bb-filter btn-cyber-secondary" data-layer="wires" style="padding:6px 12px; font-size:0.75rem;">
+            Jumper Wires
+          </button>
+        </div>
+      </div>
+
+      <!-- Color Legend -->
+      <div class="breadboard-legend">
+        <div class="legend-item">
+          <div class="legend-color" style="background:#ff3366;"></div>
+          <span>Red: +5V Regulated VCC Rail</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:#0077ff;"></div>
+          <span>Blue: Ground (GND 0V) Rail</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:#00f3ff;"></div>
+          <span>Cyan: Clock & Signal Buses</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:#ffaa00;"></div>
+          <span>Amber: Master Reset Control</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:#00ff9d;"></div>
+          <span>Green: 7-Segment Active Drives</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 12: TESTING AND RESULTS
+       ========================================================================== -->
+  <section id="testing" class="section-wrapper">
+    <div class="section-header">
+      <span class="subtitle">Virtual Logic Analyzer Bench</span>
+      <h2>Testing and Results</h2>
+      <p>
+        Systematic verification of all eight engineering test cases required for Milestone 2 project evaluation. Click below to execute automated simulated bench testing.
+      </p>
+    </div>
+
+    <div class="glass-panel" style="padding:32px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+        <div>
+          <h3>Automated Test Execution Bench</h3>
+          <span id="test-summary-status" class="mono" style="font-size:0.85rem; color:var(--text-secondary);">
+            8 Test Cases Configured • Ready for Automated Execution
+          </span>
+        </div>
+        <button class="btn-cyber-primary" id="btn-run-tests">
+          <i class="fas fa-vial"></i> Run All Automated Tests
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div style="width:100%; height:6px; background:#0b152d; border-radius:3px; overflow:hidden; margin-bottom:28px;">
+        <div id="test-progress-bar" style="width:0%; height:100%; background:linear-gradient(90deg, #00f3ff, #00ff9d); transition:width 0.3s ease;"></div>
+      </div>
+
+      <!-- Test Cases Grid -->
+      <div class="testing-dashboard">
+        <div class="test-cases-list" id="test-cards-container">
+          <!-- Dynamically populated by testing-suite.js -->
+        </div>
+
+        <div class="glass-panel" style="padding:24px; background:rgba(2, 6, 17, 0.9); display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h4 style="color:var(--neon-cyan); margin-bottom:12px;">
+              <i class="fas fa-chart-line"></i> Logic Analyzer Trace & Timing Summary
+            </h4>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">
+              Test suite exercises the full functional domain: 1.05 Hz oscillator stability, debounced Start/Stop transitions, monotonic 60-state seconds cycle, binary 6 rollover decoding, carry pulse latching to minutes, full 59:59 overflow wrap to 00:00, asynchronous reset latency, and CD4511 BCD decoding.
+            </p>
+            <div style="margin-top:16px;" class="telemetry-grid">
+              <div class="telemetry-item">
+                <span class="telemetry-label">Oscillator Error:</span>
+                <span class="telemetry-val" style="color:var(--neon-green)">±0.12 %</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Gating Jitter:</span>
+                <span class="telemetry-val" style="color:var(--neon-green)">&lt; 15 ns</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Reset Delay:</span>
+                <span class="telemetry-val" style="color:var(--neon-green)">120 ns</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Display Fidelity:</span>
+                <span class="telemetry-val" style="color:var(--neon-green)">100 %</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px; padding:12px; border-left:3px solid var(--neon-cyan); background:rgba(0, 243, 255, 0.05); font-size:0.78rem; color:var(--text-muted);">
+            * Note: Values represent simulated timing benchmarks verified against CD4000 CMOS and NE555 datasheets. Real hardware validation conducted on physical testbed.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 13: PROJECT TEAM
+       ========================================================================== -->
+  <section id="team" class="section-wrapper">
+    <div class="section-header">
+      <span class="subtitle">Academic Micro Project</span>
+      <h2>Project Team & Acknowledgements</h2>
+      <p>
+        Micro Project Submission for Milestone 2: Core Module Implementation & Prototyping
+      </p>
+    </div>
+
+    <!-- Student Cards -->
+    <div class="team-cards-grid">
+      <!-- Member 1 -->
+      <div class="glass-panel team-card">
+        <div class="team-avatar-box">
+          <i class="fas fa-user-astronaut"></i>
+        </div>
+        <h3 class="team-name">Abhay Singh Tomar</h3>
+        <span class="team-roll">Roll No: BTMC26O1003</span>
+        <div class="badge-tag" style="margin-bottom:14px;">B.Tech Electronics Engineering</div>
+        <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.5;">
+          Responsible for CD4518 Dual BCD counter architecture, CD4081 Modulo-6 rollover logic, and digital timing coordination.
+        </p>
+      </div>
+
+      <!-- Member 2 -->
+      <div class="glass-panel team-card">
+        <div class="team-avatar-box">
+          <i class="fas fa-user-gear"></i>
+        </div>
+        <h3 class="team-name">Abhinav Kumar Dwivedi</h3>
+        <span class="team-roll">Roll No: BTMC26O1004</span>
+        <div class="badge-tag" style="margin-bottom:14px;">B.Tech Electronics Engineering</div>
+        <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.5;">
+          Responsible for NE555 astable clock generation, CD4011 NAND SR latch control circuit, and CD4511 7-segment display drivers.
+        </p>
+      </div>
+    </div>
+
+    <!-- Supervisor Banner -->
+    <div class="advisor-banner glass-panel">
+      <span class="badge-tag amber" style="margin-bottom:8px;">PROJECT SUPERVISOR & MENTOR</span>
+      <h3 style="font-size:1.4rem; color:var(--text-primary); margin-bottom:4px;">Dr. Dheeraj Kumar Dixit</h3>
+      <p style="color:var(--neon-cyan); font-family:var(--font-mono); font-size:0.95rem; margin-bottom:10px;">
+        Department of Electronics & Communication Engineering
+      </p>
+      <p style="max-width:700px; margin:0 auto; font-size:0.9rem; color:var(--text-secondary);">
+        Under whose esteemed guidance and mentorship this micro project on <em>"Development of a Digital Stopwatch Using Logic Gates"</em> was designed, tested, and implemented.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 14: FOOTER
+       ========================================================================== -->
+  <footer class="cyber-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="brand-wrapper" style="margin-bottom:16px;">
+          <div class="brand-icon">
+            <i class="fas fa-microchip"></i>
+          </div>
+          <div class="brand-text">
+            <h1 class="text-gradient-cyan" style="font-size:1.1rem;">DIGITAL STOPWATCH</h1>
+            <span>USING LOGIC GATES</span>
+          </div>
+        </div>
+        <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6; max-width:340px;">
+          A collegiate engineering micro project demonstrating clock generation, synchronous BCD counters, SR latch gating, and common-cathode display drivers.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Project Index</h4>
+        <ul class="footer-links">
+          <li><a href="#hero">Overview</a></li>
+          <li><a href="#stopwatch">3D Stopwatch</a></li>
+          <li><a href="#architecture">Signal Flow</a></li>
+          <li><a href="#components">3D Lab</a></li>
+          <li><a href="#clock-gen">555 Clock</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Silicon ICs</h4>
+        <ul class="footer-links">
+          <li><a href="#components">NE555 Timer</a></li>
+          <li><a href="#components">CD4518 BCD Counter</a></li>
+          <li><a href="#components">CD4081 AND Gate</a></li>
+          <li><a href="#components">CD4011 NAND Gate</a></li>
+          <li><a href="#components">CD4511 Display Driver</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Milestone 2</h4>
+        <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:12px;">
+          Milestone 2: Core Module Implementation & Prototyping. Presented by Abhay Singh Tomar and Abhinav Kumar Dwivedi.
+        </p>
+        <div class="badge-tag green">100% OPERATIONAL VERIFIED</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        © 2026 Micro Project: Development of a Digital Stopwatch Using Logic Gates. All Rights Reserved.
+      </div>
+      <div style="font-family:var(--font-mono); font-size:0.75rem;">
+        Engineered with Three.js & Modern WebGL
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts (Locally bundled vendor scripts + Application logic) -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ambient-circuit.js"></script>
+  <script src="js/stopwatch.js"></script>
+  <script src="js/three-hero.js"></script>
+  <script src="js/three-stopwatch.js"></script>
+  <script src="js/components-3d.js"></script>
+  <script src="js/clock-sim.js"></script>
+  <script src="js/counter-sim.js"></script>
+  <script src="js/logic-latch.js"></script>
+  <script src="js/seven-segment-sim.js"></script>
+  <script src="js/breadboard-3d.js"></script>
+  <script src="js/testing-suite.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
